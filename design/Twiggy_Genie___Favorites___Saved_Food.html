@@ -1,0 +1,765 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twiggy Genie — Favorites &amp; Saved Food</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d7ec8e5ca1324c10===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#FAF7F0',
+        'surface-sidebar': '#FFFFFF',
+        'surface-card': '#FFFFFF',
+        'surface-card-elevated': '#F4EFE6',
+        'border-subtle': '#EAE3D8',
+        'border-glow': '#A8B99A',
+        'accent-sage': '#A8B99A',
+        'accent-terracotta': '#E47742',
+        'accent-terracotta-deep': '#B84F1E',
+        'accent-gold': '#D99B26',
+        'accent-emerald': '#24543D',
+        'accent-coral': '#C2412D',
+        'forest-hover': '#1B402E',
+        'sage-tint': '#EFF4EC',
+        'terracotta-tint': '#FDF0E9',
+        'light-primary': '#24543D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF4EC',
+        'light-on-primary-container': '#24543D',
+        'light-secondary': '#A8B99A',
+        'light-on-secondary': '#292D29',
+        'light-secondary-container': '#EFF4EC',
+        'light-on-secondary-container': '#24543D',
+        'light-tertiary': '#E47742',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#C2412D',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FAF7F0',
+        'light-on-background': '#292D29',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#FAF7F0',
+        'light-surface-container': '#F4EFE6',
+        'light-surface-container-high': '#EAE3D8',
+        'light-on-surface': '#292D29',
+        'light-on-surface-variant': '#5A625A',
+        'light-outline': '#8C938B',
+        'light-outline-variant': '#EAE3D8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen w-full flex flex-col lg:flex-row">
+
+    <!-- Left Sidebar (Identical Shell, Favorites Active) -->
+    <aside class="w-full lg:w-56 shrink-0 bg-surface-sidebar border-b lg:border-b-0 lg:border-r border-border-subtle flex flex-col justify-between p-gutter-lg lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col items-center text-center gap-gutter-xs pt-gutter-xs">
+          <div class="w-11 h-11 rounded-xl bg-sage-tint border border-border-glow flex items-center justify-center shadow-sm">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z" stroke="#24543D"></path>
+              <line x1="6" y1="17" x2="18" y2="17" stroke="#E47742"></line>
+            </svg>
+          </div>
+          <div class="font-headline text-headline-md tracking-tight">
+            <span class="text-light-on-surface" data-design-text-token="headline-md">Twiggy </span>
+            <span class="text-light-primary" data-design-text-token="headline-md">Genie</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">AI Food Ordering Agent</p>
+        </div>
+
+        <nav class="flex flex-row lg:flex-col gap-gutter-sm overflow-x-auto" aria-label="Primary navigation">
+          <button type="button" data-nav="Home" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md border border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:bg-surface-card-elevated transition-colors duration-state-change ease-state-change text-left shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+          </button>
+
+          <button type="button" data-nav="New Chat" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md border border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:bg-surface-card-elevated transition-colors duration-state-change ease-state-change text-left shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat_bubble</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Chat</span>
+          </button>
+
+          <button type="button" data-nav="Orders" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md border border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:bg-surface-card-elevated transition-colors duration-state-change ease-state-change text-left shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Orders</span>
+          </button>
+
+          <button type="button" data-nav="Favorites" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-sage-tint border border-border-glow text-light-primary shadow-sm transition-colors duration-state-change ease-state-change text-left shrink-0">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Favorites</span>
+          </button>
+
+          <button type="button" data-nav="Profile" class="nav-item flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md border border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:bg-surface-card-elevated transition-colors duration-state-change ease-state-change text-left shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col items-center text-center gap-gutter-sm pt-gutter-lg">
+        <div class="w-24 h-24 rounded-xl overflow-hidden border border-border-subtle shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBezz2vO64OkUGFK4AGK02EYR1vwmKaE_GZP78lHhBZpvJmlfGmDeZAnZ2ROZgfwAarq-XqQX0QOmwYjN5dAHeKp_Gsf96LTvYKOmCE8OFwXm7o-70XHBqeZGkxTdjMZDCm1Z71ImPvbZ6xvQbmTCRMOuRrk7FdCIEMq8kUcJbfiywhU4AmRYFI09o53uQAnVIEyxqykSuA1ZAcRob6skGnlITrMNQQR30FYUOzlpYw0CmsbbUCYtQu" alt="Glowing AI food bag illustration" class="w-full h-full object-cover" data-stitch-original-src="71764ae6e94259a9===../../images/food_bag_glow.jpg">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Order with AI</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Tell your craving, Genie handles the rest! <span class="material-symbols-outlined text-accent-terracotta text-body-sm align-middle" aria-hidden="true">auto_awesome</span></p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace + Right Rail -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Bar (Identical Shell) -->
+      <header class="flex items-center justify-between px-gutter-xl py-gutter-md">
+        <div class="relative">
+          <button type="button" id="location-btn" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-card border border-border-subtle hover:border-border-glow text-light-on-surface shadow-sm transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-accent-terracotta text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+            <span id="location-label" class="font-label text-label-lg" data-design-text-token="label-lg">Chennai</span>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="location-menu" hidden class="absolute left-0 mt-gutter-xs w-44 rounded-lg bg-surface-card border border-border-subtle shadow-md py-gutter-xs z-30">
+            <button type="button" data-city="Chennai" class="city-option w-full text-left px-gutter-md py-gutter-sm font-body text-body-md text-light-primary font-semibold hover:bg-surface-card-elevated">Chennai</button>
+            <button type="button" data-city="Bengaluru" class="city-option w-full text-left px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface hover:bg-surface-card-elevated">Bengaluru</button>
+            <button type="button" data-city="Hyderabad" class="city-option w-full text-left px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface hover:bg-surface-card-elevated">Hyderabad</button>
+            <button type="button" data-city="Mumbai" class="city-option w-full text-left px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface hover:bg-surface-card-elevated">Mumbai</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card border border-border-subtle text-light-on-surface hover:border-border-glow hover:text-light-primary shadow-sm transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+          </button>
+
+          <button type="button" id="profile-btn" class="inline-flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-md py-gutter-xs rounded-full bg-surface-card border border-border-subtle hover:border-border-glow text-light-on-surface shadow-sm transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">JD</span>
+            </span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Kalaiselvi</span>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Grid: Favorites Workspace + Right Cart Rail -->
+      <main class="flex-1 grid grid-cols-1 lg:grid-cols-[1fr_304px] gap-gutter-lg px-gutter-xl pb-gutter-lg items-start">
+
+        <!-- Center Favorites Panel -->
+        <section class="bg-surface-card border border-border-subtle rounded-2xl p-gutter-lg flex flex-col gap-gutter-lg shadow-sm">
+
+          <!-- Page Heading & Tabs -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-border-subtle pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Your Favorite Foods</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+                Your saved restaurants and dishes, all in one place.
+              </p>
+            </div>
+
+            <!-- Tabs: All, Restaurants, Dishes -->
+            <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-surface-card-elevated border border-border-subtle self-start" role="tablist" aria-label="Filter favorites by type">
+              <button type="button" role="tab" aria-selected="true" data-tab="all" class="fav-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">All</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="restaurants" class="fav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Restaurants</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="dishes" class="fav-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Dishes</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Bar & Cuisine Filter -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md">
+            <label class="flex items-center gap-gutter-sm flex-1 rounded-full bg-surface-card-elevated border border-border-subtle focus-within:border-border-glow px-gutter-md py-gutter-xs">
+              <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Search favorites</span>
+              <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">search</span>
+              <input id="fav-search" type="search" placeholder="Search saved dishes or restaurants..." class="w-full bg-transparent border-none font-body text-body-md text-light-on-surface placeholder-light-on-surface-variant focus:ring-0">
+            </label>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-cuisine="all" class="cuisine-btn px-gutter-md py-gutter-xs rounded-full bg-sage-tint border border-border-glow font-label text-label-sm text-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">All Cuisines</span>
+              </button>
+              <button type="button" data-cuisine="indian" class="cuisine-btn px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-border-subtle hover:border-border-glow font-label text-label-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Indian</span>
+              </button>
+              <button type="button" data-cuisine="biryani" class="cuisine-btn px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-border-subtle hover:border-border-glow font-label text-label-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Biryani</span>
+              </button>
+              <button type="button" data-cuisine="pizza" class="cuisine-btn px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-border-subtle hover:border-border-glow font-label text-label-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Pizza</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Saved Dishes Section -->
+          <div id="dishes-section" class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Saved Dishes</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+
+              <!-- Dish 1 -->
+              <article class="fav-item dish-card h-full rounded-xl bg-surface-card-elevated border border-border-subtle hover:border-border-glow transition-colors duration-state-change ease-state-change overflow-hidden flex flex-col justify-between" data-cuisine="indian" data-title="paneer butter masala meghana&#39;s food court">
+                <div>
+                  <div class="relative">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyaO_h8kDOIzv-yDGGtWVV5n2EMp14tTCg8hkc8ypvaqB5gWqfjLkjiVkTroGWWP_n9B16scOgpS6qs63XtpbheUIQfa6Mrd1N4sDLPJA2hvMKaIecBPG7oPILdmKFb0_4d1oBrnNSePRyBmpcVN3j6BZhIybsisfjI12Nq-wI6uHpX2wtMxBZyD-KYSEyt-owNe1EjnPVa5U3DVFreaNZsOi_PkdEC94SXex5cfzy-KJCgEDQQkwIknZQtO0" alt="Paneer Butter Masala" class="w-full h-32 object-cover" data-stitch-original-src="295f158927bee31f===../../images/food_paneer_masala.jpg">
+                    <button type="button" aria-label="Remove Paneer Butter Masala from favorites" class="remove-fav-btn absolute top-gutter-sm right-gutter-sm w-8 h-8 rounded-full bg-surface-card/95 border border-border-subtle flex items-center justify-center text-accent-coral hover:border-accent-coral shadow-sm transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                    </button>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <div class="flex items-start justify-between gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Paneer Butter Masala</h3>
+                      <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface shrink-0 tabular-nums">
+                        <span class="material-symbols-outlined text-accent-terracotta text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                        <span data-design-text-token="label-sm">4.6</span>
+                      </span>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Meghana&#39;s Food Court</p>
+                    <div class="flex items-center justify-between pt-gutter-xs">
+                      <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">₹220</span>
+                      <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                        <span data-design-text-token="body-sm">24 min</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="px-gutter-md pb-gutter-md">
+                  <button type="button" data-name="Paneer Butter Masala" data-rest="Meghana&#39;s Food Court" data-price="220" data-img="../../images/food_paneer_masala.jpg" class="add-cart-btn w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm hover:bg-forest-hover transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-sm">Add to Cart</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Dish 2 -->
+              <article class="fav-item dish-card h-full rounded-xl bg-surface-card-elevated border border-border-subtle hover:border-border-glow transition-colors duration-state-change ease-state-change overflow-hidden flex flex-col justify-between" data-cuisine="indian" data-title="garlic naan meghana&#39;s food court">
+                <div>
+                  <div class="relative">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfXiYQ3AQ-Wvm4X-_nAzrdGyZ91TacRlD-IBNl4YutPHQLl0TDoo3ozg8R8QmvbdQOB30g9mFC69ckp8Na3VqgrvuipMlJcg92jHMcUzx-OEzw9h0_jD0mJns9LJcvNWQg8qozVKtvy0W1Zkcd_fbJamkeHjljJqTDLtcTlfMLm_b01ExiLXozq726ndjBcFZ_9nlWbkRJNjzMS9HzRzJy4-aQ_VPrBqCobwKqU6-9Q3_4D226YLxgmPI" alt="Garlic Naan" class="w-full h-32 object-cover" data-stitch-original-src="eda14c3a327df441===../../images/food_garlic_naan.jpg">
+                    <button type="button" aria-label="Remove Garlic Naan from favorites" class="remove-fav-btn absolute top-gutter-sm right-gutter-sm w-8 h-8 rounded-full bg-surface-card/95 border border-border-subtle flex items-center justify-center text-accent-coral hover:border-accent-coral shadow-sm transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                    </button>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <div class="flex items-start justify-between gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Garlic Naan</h3>
+                      <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface shrink-0 tabular-nums">
+                        <span class="material-symbols-outlined text-accent-terracotta text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                        <span data-design-text-token="label-sm">4.7</span>
+                      </span>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Meghana&#39;s Food Court</p>
+                    <div class="flex items-center justify-between pt-gutter-xs">
+                      <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">₹80</span>
+                      <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                        <span data-design-text-token="body-sm">24 min</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="px-gutter-md pb-gutter-md">
+                  <button type="button" data-name="Garlic Naan" data-rest="Meghana&#39;s Food Court" data-price="80" data-img="../../images/food_garlic_naan.jpg" class="add-cart-btn w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm hover:bg-forest-hover transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-sm">Add to Cart</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Dish 3 -->
+              <article class="fav-item dish-card h-full rounded-xl bg-surface-card-elevated border border-border-subtle hover:border-border-glow transition-colors duration-state-change ease-state-change overflow-hidden flex flex-col justify-between" data-cuisine="biryani" data-title="hyderabadi veg biryani biryani house">
+                <div>
+                  <div class="relative">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7xVtnNH0EfB0e-E8BUNIIUw3YgJx15Ba_GOrAFMCBbo_NF8IrORsHHJ7jeuEBdhJJNHY13KPlOnDKyZp2vH7-WL4BpwYXI3sqLW3Farc7EgV-afb_MxwGE1TQRb2c0cxKxzw-6CLKm4qm4cG5ZP-TPwygiUbTLAhsnqhfhpViKBHSYUKUc9dqEfJcZk2VogN9joMZ0qa7QqivpDsngHPNf_NeSQ9d7iFKL4ww0jO7pzTZO29ldQ" alt="Hyderabadi Veg Biryani" class="w-full h-32 object-cover" data-stitch-original-src="59eea951c03cef4e===../../images/rest_biryani.jpg">
+                    <button type="button" aria-label="Remove Hyderabadi Veg Biryani from favorites" class="remove-fav-btn absolute top-gutter-sm right-gutter-sm w-8 h-8 rounded-full bg-surface-card/95 border border-border-subtle flex items-center justify-center text-accent-coral hover:border-accent-coral shadow-sm transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                    </button>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <div class="flex items-start justify-between gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Hyderabadi Biryani</h3>
+                      <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface shrink-0 tabular-nums">
+                        <span class="material-symbols-outlined text-accent-terracotta text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                        <span data-design-text-token="label-sm">4.8</span>
+                      </span>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Biryani House</p>
+                    <div class="flex items-center justify-between pt-gutter-xs">
+                      <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">₹260</span>
+                      <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                        <span data-design-text-token="body-sm">28 min</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="px-gutter-md pb-gutter-md">
+                  <button type="button" data-name="Hyderabadi Biryani" data-rest="Biryani House" data-price="260" data-img="../../images/rest_biryani.jpg" class="add-cart-btn w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm hover:bg-forest-hover transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-sm">Add to Cart</span>
+                  </button>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Saved Restaurants Section -->
+          <div id="restaurants-section" class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Saved Restaurants</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+
+              <!-- Rest 1 -->
+              <article class="fav-item rest-card h-full rounded-xl bg-surface-card-elevated border border-border-subtle hover:border-border-glow transition-colors duration-state-change ease-state-change overflow-hidden flex flex-col" data-cuisine="indian" data-title="meghana&#39;s food court indian south indian">
+                <div class="relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEyXHey2nCnl2KZnlUrezbocVHkeJi39AgnsGQUhpQUPOXTPhoH1RKfO_nmsqwXL78cftRlEht8a7yT9c0ojvFociyRScomiNogM8HSfjerKMmXNcmuosc8hBoNZdcjefo8d7YKxj7CLIoRdGGkHu3azwvfUxOZH71SlvH6hrluQGI6MusSuGqMSyt0xn1m65qQYw6AVtiZcFjjfNCAl5W7WQMWUExxvp_iDohM3In8QyHmkKwYQ" alt="Meghana&#39;s Food Court" class="w-full h-24 object-cover" data-stitch-original-src="4fad76bf8cefdde1===../../images/rest_meghana.jpg">
+                  <button type="button" aria-label="Remove Meghana&#39;s Food Court from favorites" class="remove-fav-btn absolute top-gutter-sm right-gutter-sm w-8 h-8 rounded-full bg-surface-card/95 border border-border-subtle flex items-center justify-center text-accent-coral hover:border-accent-coral shadow-sm transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+                  <div class="flex items-start justify-between gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Meghana&#39;s Food Court</h3>
+                    <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface shrink-0 tabular-nums">
+                      <span class="material-symbols-outlined text-accent-terracotta text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm">4.6</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Indian • South Indian</p>
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">28 min</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Rest 2 -->
+              <article class="fav-item rest-card h-full rounded-xl bg-surface-card-elevated border border-border-subtle hover:border-border-glow transition-colors duration-state-change ease-state-change overflow-hidden flex flex-col" data-cuisine="pizza" data-title="pizza corner pizza italian">
+                <div class="relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoGOttApw654uaF1s8qPmeBmg6szI5sG4NY1qThrESG9eeWYi0qBEf8-uuiTA1QmHhNIEef3qg_cPnSOqgQiLvCAgNbA_6N6UnxLazLAE9JbYPowalqa1pseUhyNg6tmXxtGYQeiXjD3zRi-_xVV0QfnPCHXSgCnmoPRF0JEcQpk_0JKM1THfUpnjGXEdB-lvkqY_60JPTixcWQ1g00z93NDs2u_MhJtxONOh7_gnsBNpKmBk" alt="Pizza Corner" class="w-full h-24 object-cover" data-stitch-original-src="252a7dfeb3fdc91c===../../images/rest_pizza.jpg">
+                  <button type="button" aria-label="Remove Pizza Corner from favorites" class="remove-fav-btn absolute top-gutter-sm right-gutter-sm w-8 h-8 rounded-full bg-surface-card/95 border border-border-subtle flex items-center justify-center text-accent-coral hover:border-accent-coral shadow-sm transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+                  <div class="flex items-start justify-between gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pizza Corner</h3>
+                    <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface shrink-0 tabular-nums">
+                      <span class="material-symbols-outlined text-accent-terracotta text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm">4.5</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pizza • Italian</p>
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">32 min</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Rest 3 -->
+              <article class="fav-item rest-card h-full rounded-xl bg-surface-card-elevated border border-border-subtle hover:border-border-glow transition-colors duration-state-change ease-state-change overflow-hidden flex flex-col" data-cuisine="indian" data-title="chennai spice hub indian north indian">
+                <div class="relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFIKPL1pDpEVa46oZ_JZ7wsOc9JkTuFXjeRjtGtKWjEgeqrU6WHWwdhLC5tzpMdlzY7EPoq-PM9i-vTyYdViIU_h5R-l7P2fb7U9sn5R4tBkuUmaWuV1VGg_qCMgcWUHQaVCqeRi-bQIO68lmMwNdeV6X_hvILeXK3-9JUJbaCi19zVnN1rIvQhrw9iqF7wszBSgm1A2n7N6DNTW3T4tC2MssXHBsNRlxqu1WYH8FfrcBhSgPMyq74ng" alt="Chennai Spice Hub" class="w-full h-24 object-cover" data-stitch-original-src="37b992ed29b56cb7===../../images/rest_spice_hub.jpg">
+                  <button type="button" aria-label="Remove Chennai Spice Hub from favorites" class="remove-fav-btn absolute top-gutter-sm right-gutter-sm w-8 h-8 rounded-full bg-surface-card/95 border border-border-subtle flex items-center justify-center text-accent-coral hover:border-accent-coral shadow-sm transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+                  <div class="flex items-start justify-between gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Chennai Spice Hub</h3>
+                    <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface shrink-0 tabular-nums">
+                      <span class="material-symbols-outlined text-accent-terracotta text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm">4.6</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Indian • North Indian</p>
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">26 min</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <div id="fav-toast" hidden class="rounded-lg bg-sage-tint border border-border-glow px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <span id="fav-toast-text" class="font-body text-body-sm text-light-primary" data-design-text-token="body-sm"></span>
+            <button type="button" id="close-toast" class="text-light-on-surface-variant hover:text-light-on-surface" aria-label="Dismiss notification">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Sidebar: Live Cart & Preferences (Identical Shell) -->
+        <aside class="flex flex-col gap-gutter-lg">
+
+          <!-- Your Cart Panel -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-card border border-border-subtle p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">shopping_cart</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                Your Cart (<span id="cart-count" class="tabular-nums">2</span>)
+              </h2>
+            </header>
+
+            <div id="cart-items" class="flex flex-col gap-gutter-md">
+              <div class="cart-item flex items-center gap-gutter-sm" data-price="220">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyaO_h8kDOIzv-yDGGtWVV5n2EMp14tTCg8hkc8ypvaqB5gWqfjLkjiVkTroGWWP_n9B16scOgpS6qs63XtpbheUIQfa6Mrd1N4sDLPJA2hvMKaIecBPG7oPILdmKFb0_4d1oBrnNSePRyBmpcVN3j6BZhIybsisfjI12Nq-wI6uHpX2wtMxBZyD-KYSEyt-owNe1EjnPVa5U3DVFreaNZsOi_PkdEC94SXex5cfzy-KJCgEDQQkwIknZQtO0" alt="Paneer Butter Masala" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-border-subtle" data-stitch-original-src="295f158927bee31f===../../images/food_paneer_masala.jpg">
+                <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Paneer Butter Masala</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Meghana&#39;s Food Court</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="item-price font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">₹220</span>
+                    <div class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-card-elevated border border-border-subtle px-gutter-sm py-gutter-xs">
+                      <button type="button" class="qty-dec text-light-on-surface-variant hover:text-light-primary" aria-label="Decrease quantity">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val font-label text-label-sm text-light-on-surface px-gutter-xs tabular-nums" data-design-text-token="label-sm">1</span>
+                      <button type="button" class="qty-inc text-light-primary hover:text-forest-hover" aria-label="Increase quantity">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+                    <button type="button" class="item-del text-light-on-surface-variant hover:text-accent-coral transition-colors duration-state-change ease-state-change" aria-label="Remove Paneer Butter Masala">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cart-item flex items-center gap-gutter-sm" data-price="80">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfXiYQ3AQ-Wvm4X-_nAzrdGyZ91TacRlD-IBNl4YutPHQLl0TDoo3ozg8R8QmvbdQOB30g9mFC69ckp8Na3VqgrvuipMlJcg92jHMcUzx-OEzw9h0_jD0mJns9LJcvNWQg8qozVKtvy0W1Zkcd_fbJamkeHjljJqTDLtcTlfMLm_b01ExiLXozq726ndjBcFZ_9nlWbkRJNjzMS9HzRzJy4-aQ_VPrBqCobwKqU6-9Q3_4D226YLxgmPI" alt="Garlic Naan" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-border-subtle" data-stitch-original-src="eda14c3a327df441===../../images/food_garlic_naan.jpg">
+                <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Garlic Naan</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Meghana&#39;s Food Court</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="item-price font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">₹80</span>
+                    <div class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-card-elevated border border-border-subtle px-gutter-sm py-gutter-xs">
+                      <button type="button" class="qty-dec text-light-on-surface-variant hover:text-light-primary" aria-label="Decrease quantity">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val font-label text-label-sm text-light-on-surface px-gutter-xs tabular-nums" data-design-text-token="label-sm">1</span>
+                      <button type="button" class="qty-inc text-light-primary hover:text-forest-hover" aria-label="Increase quantity">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+                    <button type="button" class="item-del text-light-on-surface-variant hover:text-accent-coral transition-colors duration-state-change ease-state-change" aria-label="Remove Garlic Naan">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-border-subtle pt-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+                <span id="subtotal-val" class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">₹300</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                  <span data-design-text-token="body-md">Delivery Fee</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">info</span>
+                </span>
+                <span id="delivery-val" class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">₹30</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Total</span>
+                <span id="total-val" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">₹330</span>
+              </div>
+            </div>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="preview-order-btn" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-forest-hover transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_cart</span>
+              <span data-design-text-token="label-lg">Preview Order</span>
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </section>
+
+          <!-- Your Preferences Panel -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-card border border-border-subtle p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <header class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">eco</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your Preferences</h2>
+              </div>
+              <button type="button" aria-label="Edit preferences" class="text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+            </header>
+
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="true" class="pref-chip inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-sage-tint border border-border-glow text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-light-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">eco</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Vegetarian</span>
+              </button>
+
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="true" class="pref-chip inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-sage-tint border border-border-glow text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-accent-coral text-body-md" aria-hidden="true">do_not_disturb_on</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">No Peanuts</span>
+              </button>
+
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="true" class="pref-chip inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-sage-tint border border-border-glow text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-accent-terracotta text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">payments</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Budget ≤ ₹500</span>
+              </button>
+            </div>
+          </section>
+
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var activeTab = 'all';
+      var activeCuisine = 'all';
+      var searchQuery = '';
+
+      var locationBtn = document.getElementById('location-btn');
+      var locationMenu = document.getElementById('location-menu');
+      var locationLabel = document.getElementById('location-label');
+      locationBtn.addEventListener('click', function () {
+        locationMenu.hidden = !locationMenu.hidden;
+      });
+      document.querySelectorAll('.city-option').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          locationLabel.textContent = opt.getAttribute('data-city');
+          locationMenu.hidden = true;
+        });
+      });
+
+      var toast = document.getElementById('fav-toast');
+      var toastText = document.getElementById('fav-toast-text');
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+      }
+      document.getElementById('close-toast').addEventListener('click', function () {
+        toast.hidden = true;
+      });
+
+      function applyFilters() {
+        var dishesSec = document.getElementById('dishes-section');
+        var restsSec = document.getElementById('restaurants-section');
+        dishesSec.hidden = activeTab === 'restaurants';
+        restsSec.hidden = activeTab === 'dishes';
+
+        document.querySelectorAll('.fav-item').forEach(function (card) {
+          var c = card.getAttribute('data-cuisine');
+          var t = card.getAttribute('data-title') || '';
+          var matchCuisine = activeCuisine === 'all' || c === activeCuisine;
+          var matchQuery = !searchQuery || t.indexOf(searchQuery) !== -1;
+          card.hidden = !(matchCuisine && matchQuery);
+        });
+      }
+
+      document.querySelectorAll('.fav-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeTab = tab.getAttribute('data-tab');
+          document.querySelectorAll('.fav-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('text-light-on-surface-variant');
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.cuisine-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCuisine = btn.getAttribute('data-cuisine');
+          document.querySelectorAll('.cuisine-btn').forEach(function (b) {
+            b.classList.remove('bg-sage-tint', 'border-border-glow', 'text-light-primary');
+            b.classList.add('bg-surface-card', 'border-border-subtle', 'text-light-on-surface-variant');
+          });
+          btn.classList.remove('bg-surface-card', 'border-border-subtle', 'text-light-on-surface-variant');
+          btn.classList.add('bg-sage-tint', 'border-border-glow', 'text-light-primary');
+          applyFilters();
+        });
+      });
+
+      document.getElementById('fav-search').addEventListener('input', function (e) {
+        searchQuery = e.target.value.trim().toLowerCase();
+        applyFilters();
+      });
+
+      document.querySelectorAll('.remove-fav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.fav-item');
+          var title = card.querySelector('h3').textContent;
+          card.remove();
+          showToast('Removed "' + title + '" from your favorites.');
+        });
+      });
+
+      function recalcCart() {
+        var items = document.querySelectorAll('.cart-item');
+        var subtotal = 0;
+        var count = 0;
+        items.forEach(function (item) {
+          var price = parseInt(item.getAttribute('data-price'), 10);
+          var qty = parseInt(item.querySelector('.qty-val').textContent, 10);
+          subtotal += price * qty;
+          count += qty;
+          item.querySelector('.item-price').textContent = '₹' + (price * qty);
+        });
+        var delivery = count > 0 ? 30 : 0;
+        document.getElementById('cart-count').textContent = count;
+        document.getElementById('subtotal-val').textContent = '₹' + subtotal;
+        document.getElementById('delivery-val').textContent = '₹' + delivery;
+        document.getElementById('total-val').textContent = '₹' + (subtotal + delivery);
+      }
+
+      document.getElementById('cart-items').addEventListener('click', function (e) {
+        var inc = e.target.closest('.qty-inc');
+        var dec = e.target.closest('.qty-dec');
+        var del = e.target.closest('.item-del');
+        if (inc) {
+          var item = inc.closest('.cart-item');
+          var qEl = item.querySelector('.qty-val');
+          qEl.textContent = parseInt(qEl.textContent, 10) + 1;
+          recalcCart();
+        } else if (dec) {
+          var item = dec.closest('.cart-item');
+          var qEl = item.querySelector('.qty-val');
+          var next = parseInt(qEl.textContent, 10) - 1;
+          if (next <= 0) { item.remove(); } else { qEl.textContent = next; }
+          recalcCart();
+        } else if (del) {
+          del.closest('.cart-item').remove();
+          recalcCart();
+        }
+      });
+
+      document.querySelectorAll('.add-cart-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-name');
+          var rest = btn.getAttribute('data-rest');
+          var price = btn.getAttribute('data-price');
+          var img = btn.getAttribute('data-img');
+          var cart = document.getElementById('cart-items');
+          var row = document.createElement('div');
+          row.className = 'cart-item flex items-center gap-gutter-sm';
+          row.setAttribute('data-price', price);
+          row.innerHTML =
+            '<img src="' + img + '" alt="' + name + '" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-border-subtle">' +
+            '<div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">' +
+              '<div class="flex flex-col">' +
+                '<span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">' + name + '</span>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">' + rest + '</span>' +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-gutter-xs">' +
+                '<span class="item-price font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">₹' + price + '</span>' +
+                '<div class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-card-elevated border border-border-subtle px-gutter-sm py-gutter-xs">' +
+                  '<button type="button" class="qty-dec text-light-on-surface-variant hover:text-light-primary" aria-label="Decrease quantity"><span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span></button>' +
+                  '<span class="qty-val font-label text-label-sm text-light-on-surface px-gutter-xs tabular-nums" data-design-text-token="label-sm">1</span>' +
+                  '<button type="button" class="qty-inc text-light-primary hover:text-forest-hover" aria-label="Increase quantity"><span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span></button>' +
+                '</div>' +
+                '<button type="button" class="item-del text-light-on-surface-variant hover:text-accent-coral transition-colors duration-state-change ease-state-change" aria-label="Remove ' + name + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>' +
+              '</div>' +
+            '</div>';
+          cart.appendChild(row);
+          recalcCart();
+          showToast('Added "' + name + '" to your cart.');
+        });
+      });
+
+      document.querySelectorAll('.pref-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          chip.classList.toggle('border-border-glow', !pressed);
+          chip.classList.toggle('bg-sage-tint', !pressed);
+          chip.classList.toggle('border-border-subtle', pressed);
+          chip.classList.toggle('bg-surface-card-elevated', pressed);
+          chip.classList.toggle('opacity-60', pressed);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
