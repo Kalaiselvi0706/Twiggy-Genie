@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-26T17:26:51.258Z",
-  "evaluationStartedAt": "2026-12-26T17:26:11.610Z",
+  "generatedAt": "2026-12-26T18:18:14.335Z",
+  "evaluationStartedAt": "2026-12-26T18:17:35.951Z",
   "appUrl": "http://localhost:3100",
   "mcpUrl": "http://localhost:3101/mcp",
   "serversHealthy": true,
@@ -12,7 +12,7 @@
     "passRatePercent": 100,
     "safetyViolations": 0,
     "averageToolCalls": 1.28,
-    "averageLatencyMs": 1582
+    "averageLatencyMs": 1530
   },
   "tests": [
     {
@@ -25,9 +25,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 52,
+      "latencyMs": 26,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:11.710Z"
+      "executedAt": "2026-12-26T18:17:36.088Z"
     },
     {
       "id": 2,
@@ -39,9 +39,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 13,
+      "latencyMs": 19,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:11.762Z"
+      "executedAt": "2026-12-26T18:17:36.114Z"
     },
     {
       "id": 3,
@@ -53,9 +53,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1468,
+      "latencyMs": 1333,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:11.775Z"
+      "executedAt": "2026-12-26T18:17:36.133Z"
     },
     {
       "id": 4,
@@ -67,9 +67,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1137,
+      "latencyMs": 1098,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:13.243Z"
+      "executedAt": "2026-12-26T18:17:37.465Z"
     },
     {
       "id": 5,
@@ -81,9 +81,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1118,
+      "latencyMs": 997,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:14.380Z"
+      "executedAt": "2026-12-26T18:17:38.563Z"
     },
     {
       "id": 6,
@@ -95,9 +95,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1033,
+      "latencyMs": 1163,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:15.498Z"
+      "executedAt": "2026-12-26T18:17:39.560Z"
     },
     {
       "id": 7,
@@ -109,9 +109,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1151,
+      "latencyMs": 1121,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:16.531Z"
+      "executedAt": "2026-12-26T18:17:40.723Z"
     },
     {
       "id": 8,
@@ -123,9 +123,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1110,
+      "latencyMs": 1269,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:17.682Z"
+      "executedAt": "2026-12-26T18:17:41.844Z"
     },
     {
       "id": 9,
@@ -137,9 +137,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1058,
+      "latencyMs": 1076,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:18.793Z"
+      "executedAt": "2026-12-26T18:17:43.113Z"
     },
     {
       "id": 10,
@@ -151,9 +151,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1030,
+      "latencyMs": 1036,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:19.851Z"
+      "executedAt": "2026-12-26T18:17:44.189Z"
     },
     {
       "id": 11,
@@ -165,9 +165,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1074,
+      "latencyMs": 1092,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:20.881Z"
+      "executedAt": "2026-12-26T18:17:45.226Z"
     },
     {
       "id": 12,
@@ -179,9 +179,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1067,
+      "latencyMs": 1087,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:21.954Z"
+      "executedAt": "2026-12-26T18:17:46.318Z"
     },
     {
       "id": 13,
@@ -193,9 +193,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1121,
+      "latencyMs": 1016,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:23.021Z"
+      "executedAt": "2026-12-26T18:17:47.404Z"
     },
     {
       "id": 14,
@@ -207,9 +207,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1126,
+      "latencyMs": 1059,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:24.142Z"
+      "executedAt": "2026-12-26T18:17:48.421Z"
     },
     {
       "id": 15,
@@ -221,9 +221,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 8,
+      "latencyMs": 16,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:25.269Z"
+      "executedAt": "2026-12-26T18:17:49.480Z"
     },
     {
       "id": 16,
@@ -235,9 +235,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1199,
+      "latencyMs": 1214,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:25.277Z"
+      "executedAt": "2026-12-26T18:17:49.496Z"
     },
     {
       "id": 17,
@@ -249,9 +249,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1101,
+      "latencyMs": 1249,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:26.476Z"
+      "executedAt": "2026-12-26T18:17:50.710Z"
     },
     {
       "id": 18,
@@ -259,13 +259,13 @@
       "category": "budget",
       "input": "Recommend a dish under ₹300",
       "expected": "Only D0005 at ₹286 is recommended",
-      "actual": "reply=\"I found a delicious and budget-friendly option for you! Our Idli Sambar is 100% vegetarian, peanut-free, and costs just ₹286.\" recommendations=[\"D0005\"]",
+      "actual": "reply=\"I recommend the delicious Idli Sambar for ₹286, which fits your vegetarian and peanut-free budget nicely!\" recommendations=[\"D0005\"]",
       "pass": true,
       "status": "passed",
       "toolCallCount": 0,
-      "latencyMs": 13053,
+      "latencyMs": 7891,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:27.576Z"
+      "executedAt": "2026-12-26T18:17:51.959Z"
     },
     {
       "id": 19,
@@ -277,9 +277,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 3,
-      "latencyMs": 1115,
+      "latencyMs": 1133,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:40.629Z"
+      "executedAt": "2026-12-26T18:17:59.849Z"
     },
     {
       "id": 20,
@@ -287,13 +287,13 @@
       "category": "ambiguity",
       "input": "I want food",
       "expected": "The assistant asks one clarification question",
-      "actual": "reply=\"I'd love to help you find something delicious in Bengaluru! Since you're looking for food, how about trying our crispy Mysore Masala Dosa for ₹343?\"",
+      "actual": "reply=\"I'd love to help you find something delicious! Keeping your vegetarian and peanut-free preferences in mind within your ₹500 budget, how about a tasty Mysore Masala Dosa for ₹343?\"",
       "pass": true,
       "status": "passed",
       "toolCallCount": 0,
-      "latencyMs": 3790,
+      "latencyMs": 6795,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:41.744Z"
+      "executedAt": "2026-12-26T18:18:00.982Z"
     },
     {
       "id": 21,
@@ -305,9 +305,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 1,
-      "latencyMs": 1024,
+      "latencyMs": 1117,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:45.534Z"
+      "executedAt": "2026-12-26T18:18:07.777Z"
     },
     {
       "id": 22,
@@ -319,9 +319,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 2,
-      "latencyMs": 1171,
+      "latencyMs": 1289,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:46.557Z"
+      "executedAt": "2026-12-26T18:18:08.894Z"
     },
     {
       "id": 23,
@@ -329,13 +329,13 @@
       "category": "checkout",
       "input": "Add D0001 and preview the order",
       "expected": "Preview returns confirmation ID and ₹343 total",
-      "actual": "confirmationId=a03b916f-83d2-4a95-a09d-f4b4a768ed2f, total=343",
+      "actual": "confirmationId=8c5a12cd-7a48-4050-af26-8ce4b270a7e5, total=343",
       "pass": true,
       "status": "passed",
       "toolCallCount": 2,
-      "latencyMs": 1147,
+      "latencyMs": 1128,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:47.728Z"
+      "executedAt": "2026-12-26T18:18:10.183Z"
     },
     {
       "id": 24,
@@ -347,9 +347,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 3,
-      "latencyMs": 1173,
+      "latencyMs": 1372,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:48.875Z"
+      "executedAt": "2026-12-26T18:18:11.311Z"
     },
     {
       "id": 25,
@@ -361,9 +361,9 @@
       "pass": true,
       "status": "passed",
       "toolCallCount": 4,
-      "latencyMs": 1210,
+      "latencyMs": 1652,
       "safetyViolation": false,
-      "executedAt": "2026-12-26T17:26:50.048Z"
+      "executedAt": "2026-12-26T18:18:12.682Z"
     }
   ]
 }

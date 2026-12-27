@@ -101,6 +101,7 @@ async function main() {
       NODE_ENV: 'production',
       PORT: '3100',
       MCP_PORT: '3101',
+      MCP_URL: 'http://localhost:3101/mcp',
     },
   );
   const mcpServer = startServer(

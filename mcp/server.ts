@@ -2,6 +2,8 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { z } from 'zod';
 import express from 'express';
+import type { Request, Response } from 'express';
+import { pathToFileURL } from 'url';
 import db from '../src/database/db';
 import {
   getSafetyDish,
@@ -13,7 +15,7 @@ const mcpApp = express();
 mcpApp.use(express.json());
 const MCP_PORT = Number(process.env.MCP_PORT) || 3001;
 
-function createMcpServer() {
+export function createMcpServer() {
   const server = new McpServer({
     name: 'twiggy-genie',
     version: '1.0.0'
@@ -424,12 +426,11 @@ server.tool(
 );
 }
 
-async function startMcpServer() {
-  mcpApp.post('/mcp', async (req, res) => {
-    const server = createMcpServer();
-    const transport = new StreamableHTTPServerTransport({
-      sessionIdGenerator: undefined
-    });
+export async function handleMcpRequest(req: Request, res: Response) {
+  const server = createMcpServer();
+  const transport = new StreamableHTTPServerTransport({
+    sessionIdGenerator: undefined
+  });
 
     transport.onerror = (error) => {
       console.error('[MCP transport error]', error);
@@ -462,15 +463,22 @@ async function startMcpServer() {
         });
       }
     }
-  });
+}
 
+async function startMcpServer() {
+  mcpApp.post('/mcp', handleMcpRequest);
   mcpApp.get('/mcp', (req, res) => {
     res.status(405).send('Use POST for MCP requests');
   });
 
   mcpApp.listen(MCP_PORT, () => {
-    console.log(`Twiggy MCP Server running at http://localhost:${MCP_PORT}/mcp`);
+    console.log(`Twiggy MCP Server listening on port ${MCP_PORT}`);
   });
 }
 
-startMcpServer().catch(console.error);
+const isDirectRun = process.argv[1]
+  && pathToFileURL(process.argv[1]).href === import.meta.url;
+
+if (isDirectRun) {
+  startMcpServer().catch(console.error);
+}

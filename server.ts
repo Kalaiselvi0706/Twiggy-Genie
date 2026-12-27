@@ -1,5 +1,6 @@
 import db from './src/database/db';
 import express from 'express';
+import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -9,6 +10,7 @@ import type { Content, FunctionDeclaration } from '@google/genai';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { randomUUID } from 'crypto';
+import { handleMcpRequest } from './mcp/server';
 import {
   getSafetyDish,
   getSafetyUser,
@@ -26,12 +28,41 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '1mb' }));
 
+const allowedOrigins = new Set(
+  (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    callback(null, !origin || allowedOrigins.has(origin));
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Authorization', 'Content-Type', 'Accept', 'Mcp-Session-Id'],
+  exposedHeaders: ['Mcp-Session-Id'],
+  credentials: false,
+}));
+
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
   httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
 });
 
-const MCP_URL = process.env.MCP_URL || 'http://localhost:3001/mcp';
+function resolveMcpUrl(): string {
+  if (process.env.MCP_URL) {
+    return process.env.MCP_URL;
+  }
+
+  if (process.env.RENDER_EXTERNAL_URL) {
+    return new URL('/mcp', process.env.RENDER_EXTERNAL_URL).toString();
+  }
+
+  throw new Error('MCP_URL or RENDER_EXTERNAL_URL is required.');
+}
+
+const MCP_URL = resolveMcpUrl();
 const MCP_TOOL_NAMES = new Set([
   'search_restaurants',
   'get_menu',
@@ -991,7 +1022,18 @@ app.get('/api/dishes', (_req, res) => {
 });
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
+  try {
+    db.prepare('SELECT 1').get();
+    res.json({ ok: true });
+  } catch (error) {
+    console.error('Health check failed:', error);
+    res.status(503).json({ ok: false });
+  }
+});
+
+app.post('/mcp', handleMcpRequest);
+app.get('/mcp', (_req, res) => {
+  res.status(405).send('Use POST for MCP requests');
 });
 
 app.post('/api/chat', async (req, res) => {
@@ -1236,6 +1278,8 @@ app.post('/api/chat', async (req, res) => {
 });
 
 async function startServer() {
+  await import('./src/database/seed');
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -1252,7 +1296,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Twiggy Genie server running at http://localhost:${PORT}`);
+    console.log(`Twiggy Genie server listening on port ${PORT}`);
   });
 }
 

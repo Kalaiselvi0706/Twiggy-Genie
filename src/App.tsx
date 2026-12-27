@@ -632,9 +632,13 @@ export default function App() {
 
     try {
       const statusLabels = ['Order Confirmed', 'Preparing Food', 'Out for Delivery', 'Delivered'];
+      const authToken = getAuthToken();
       const response = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+        },
         body: JSON.stringify({
           message: text,
           city,
