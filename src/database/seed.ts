@@ -1,6 +1,7 @@
 
 import db from './db';
 import './schema';
+import { DISHES, RESTAURANTS } from '../data/catalog';
 import { readFileSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -143,9 +144,39 @@ const seedData = db.transaction(() => {
       null
     );
   }
+
+  for (const restaurant of RESTAURANTS) {
+    insertRestaurant.run(
+      restaurant.id,
+      restaurant.name,
+      restaurant.city,
+      restaurant.area,
+      JSON.stringify(restaurant.cuisines),
+      restaurant.rating,
+      restaurant.etaMin,
+      1
+    );
+  }
+
+  for (const dish of DISHES) {
+    insertDish.run(
+      dish.id,
+      dish.restaurantId,
+      dish.name,
+      dish.price,
+      dish.isVeg ? 1 : 0,
+      dish.isPeanutFree ? 1 : 0,
+      dish.isVeg ? 'veg' : 'nonveg',
+      dish.isHealthy ? 1 : 0,
+      JSON.stringify(dish.isPeanutFree ? [] : ['peanut']),
+      dish.description
+    );
+  }
 });
 
 seedData();
 
 console.log(`Imported ${restaurants.length} restaurants.`);
 console.log(`Imported ${dishes.length} dishes.`);
+console.log(`Imported ${RESTAURANTS.length} UI restaurants.`);
+console.log(`Imported ${DISHES.length} UI dishes.`);
